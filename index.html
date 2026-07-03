@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bear Cần Giuộc - Thức Uống Thủ Công & Tinh Tế</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS v3 via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fdf8f6',
+              100: '#fbeee9',
+              200: '#f6dbd1',
+              300: '#edbdac',
+              400: '#e1967c',
+              500: '#d27252',
+              600: '#bf5839',
+              700: '#a0462c',
+              800: '#853b26',
+              900: '#6f3322',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#faf8f6] text-stone-800 font-sans min-h-screen flex flex-col selection:bg-amber-100 selection:text-stone-900">
+
+  <!-- Toast Container for Custom Toast System -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- Main Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <!-- Logo and Brand -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-2xl bg-amber-500 flex items-center justify-center text-stone-950 font-bold text-lg shadow-sm transition-transform group-hover:scale-105">
+            🐻
+          </div>
+          <div>
+            <h1 class="font-display font-bold text-lg sm:text-xl text-stone-900 tracking-tight flex items-center gap-1.5 leading-none">
+              Bear Cần Giuộc
+            </h1>
+            <span class="text-[10px] text-stone-400 font-medium uppercase tracking-wider">Đồ uống tinh tế</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation links -->
+        <nav class="hidden md:flex items-center gap-6">
+          <a href="#" class="text-sm font-medium text-stone-600 hover:text-stone-950 transition-colors">Trang chủ</a>
+          <a href="#menu-section" class="text-sm font-medium text-stone-600 hover:text-stone-950 transition-colors">Thực đơn</a>
+          <a href="#reviews-section" class="text-sm font-medium text-stone-600 hover:text-stone-950 transition-colors">Đánh giá</a>
+          <a href="#contact-section" class="text-sm font-medium text-stone-600 hover:text-stone-950 transition-colors">Góp ý</a>
+          <button id="btn-admin-panel" class="text-sm font-medium text-stone-500 hover:text-amber-600 transition-colors bg-transparent border-0 cursor-pointer p-0 shadow-none">
+            🛡️ Quản trị
+          </button>
+        </nav>
+
+        <!-- Right Side Action Buttons -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          
+          <!-- CukCuk Fast Order Link -->
+          <a href="https://trasuabean.cukcuk.vn/order-online/?b=7f3a0de2-b64f-4801-9ca8-26c3a6d8815d" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-stone-950 rounded-xl text-xs font-bold transition-all shadow-sm animate-pulse">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Đặt hàng nhanh (CukCuk)
+          </a>
+
+          <!-- Cart Toggle Button -->
+          <button id="btn-cart-toggle" class="relative p-2.5 bg-stone-50 hover:bg-stone-100 text-stone-800 rounded-xl transition-all border border-stone-100 flex items-center justify-center">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center scale-0 transition-transform duration-300">0</span>
+          </button>
+
+          <!-- Customer Auth Wrapper Desktop -->
+          <div id="desktop-user-auth-wrapper">
+            <button onclick="toggleUserAuth()" class="flex items-center gap-1.5 px-3 py-2.5 bg-stone-900 hover:bg-stone-850 text-white rounded-xl text-xs font-bold transition-all border border-stone-100 shadow-sm cursor-pointer">
+              <i data-lucide="user" class="w-4 h-4"></i>
+              <span>Đăng nhập</span>
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger Toggle -->
+          <button id="btn-mobile-toggle" class="md:hidden p-2 bg-stone-50 hover:bg-stone-100 text-stone-800 rounded-xl transition-all border border-stone-100">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Nav Menu (hidden by default) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-100 overflow-hidden transition-all duration-300">
+      <div class="px-4 pt-2 pb-4 space-y-2">
+        <a href="#" class="block py-2 px-3 text-sm font-semibold text-stone-800 rounded-xl hover:bg-stone-50 transition-colors">🏠 Trang chủ</a>
+        <a href="#menu-section" class="block py-2 px-3 text-sm font-semibold text-stone-800 rounded-xl hover:bg-stone-50 transition-colors">🍹 Thực đơn</a>
+        <a href="#reviews-section" class="block py-2 px-3 text-sm font-semibold text-stone-800 rounded-xl hover:bg-stone-50 transition-colors">🌟 Đánh giá</a>
+        <a href="#contact-section" class="block py-2 px-3 text-sm font-semibold text-stone-800 rounded-xl hover:bg-stone-50 transition-colors">📬 Liên hệ & góp ý</a>
+        
+        <!-- Mobile User Account / Login Section -->
+        <div id="mobile-user-auth-wrapper" class="py-1">
+          <button onclick="toggleUserAuth()" class="w-full text-left py-2 px-3 text-sm font-semibold text-stone-800 rounded-xl hover:bg-stone-50 transition-colors bg-transparent border-0 cursor-pointer shadow-none flex items-center gap-2">
+            👤 Đăng nhập / Đăng ký
+          </button>
+        </div>
+
+        <button id="btn-mobile-admin" class="w-full text-left py-2 px-3 text-sm font-semibold text-stone-800 rounded-xl hover:bg-stone-50 transition-colors bg-transparent border-0 cursor-pointer shadow-none">🛡️ Trang Quản trị</button>
+        
+        <a href="https://trasuabean.cukcuk.vn/order-online/?b=7f3a0de2-b64f-4801-9ca8-26c3a6d8815d" 
+           target="_blank" 
+           rel="noopener noreferrer" 
+           class="w-full py-2.5 px-3 bg-amber-500 text-stone-950 hover:bg-amber-600 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          Đặt hàng nhanh qua CukCuk
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Promo Banner Slide -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10">
+    <div class="bg-gradient-to-br from-stone-900 via-stone-800 to-[#1e1a18] rounded-3xl overflow-hidden shadow-xl text-white relative">
+      
+      <!-- Graphic backgrounds -->
+      <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 p-8 sm:p-12 items-center relative z-10">
+        
+        <div class="md:col-span-7 space-y-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-500/15 border border-amber-500/30 text-amber-400 rounded-full text-xs font-semibold uppercase tracking-wider">
+            🎉 Chào Mừng Đến Với Bear Cần Giuộc
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-stone-50 leading-tight">
+            Thưởng Thức <span class="text-amber-400">Đồ Uống Sạch</span> & Tinh Tế Mỗi Ngày
+          </h2>
+          <p class="text-sm sm:text-base text-stone-300 leading-relaxed max-w-xl font-light">
+            Sử dụng 100% nguyên liệu tự nhiên tươi xanh tốt cho sức khỏe đạt chuẩn VietGAP. Pha chế thủ công mộc mạc lưu giữ trọn vẹn hương vị tinh túy của đất Việt thanh nhẹ, béo ngọt đong đầy cảm xúc.
+          </p>
+          
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <a href="#menu-section" class="px-6 py-3.5 bg-amber-500 hover:bg-amber-600 text-stone-950 rounded-xl font-bold text-sm text-center transition-all shadow-md flex items-center justify-center gap-2">
+              Xem ngay thực đơn
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <div class="flex items-center gap-2 text-stone-400 text-xs sm:text-sm px-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+              <span>Đạt tiêu chuẩn an toàn vệ sinh thực phẩm 100%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 flex justify-center">
+          <!-- Promo code visual box -->
+          <div class="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 w-full max-w-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-amber-400 font-bold uppercase tracking-wider">Mã Khuyến Mãi Hôm Nay</span>
+              <span class="px-2 py-0.5 bg-emerald-500 text-stone-950 font-bold text-[10px] rounded-md">LIVE</span>
+            </div>
+            
+            <div class="space-y-1">
+              <div class="text-2xl font-display font-extrabold text-stone-100 flex items-center gap-1.5">
+                BISTRO10
+                <button onclick="copyPromoCode('BISTRO10')" class="p-1 hover:bg-white/10 text-stone-400 hover:text-amber-400 rounded-md transition-colors bg-transparent border-0 cursor-pointer shadow-none">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <p class="text-xs text-stone-300">Giảm ngay 10% tổng hóa đơn cho mọi đơn hàng trực tuyến.</p>
+            </div>
+
+            <div class="h-[1px] bg-white/10"></div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="truck" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-stone-100">Miễn Phí Giao Hàng</h4>
+                <p class="text-[11px] text-stone-400">Cho tất cả hóa đơn từ 150.000 VNĐ trở lên trong phạm vi bán kính 2km.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog Section -->
+  <main id="menu-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 flex-grow">
+    
+    <!-- Title & Navigation -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
+      <div>
+        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-1">🌿 Món Ngon Cho Ngày Mới</span>
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-stone-900 tracking-tight">Thực Đơn Bear Cần Giuộc</h3>
+      </div>
+      
+      <!-- Search Input -->
+      <div class="relative max-w-sm w-full md:w-80">
+        <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none text-stone-400">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </span>
+        <input type="text" id="catalog-search" placeholder="Tìm tên món ăn, thức uống..." 
+               class="w-full pl-10 pr-4 py-2.5 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all text-stone-800">
+      </div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-8 scrollbar-thin">
+      <button class="filter-btn px-4 py-2 bg-amber-500 text-stone-950 font-bold rounded-xl text-xs sm:text-sm shadow-sm transition-all border border-amber-500/10 cursor-pointer shrink-0" data-category="all">
+        ✨ Tất cả
+      </button>
+      <button class="filter-btn px-4 py-2 bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-50 font-semibold rounded-xl text-xs sm:text-sm shadow-xs transition-all border border-stone-200 cursor-pointer shrink-0" data-category="coffee">
+        ☕ Cà phê
+      </button>
+      <button class="filter-btn px-4 py-2 bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-50 font-semibold rounded-xl text-xs sm:text-sm shadow-xs transition-all border border-stone-200 cursor-pointer shrink-0" data-category="tea">
+        🍑 Trà hoa quả
+      </button>
+      <button class="filter-btn px-4 py-2 bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-50 font-semibold rounded-xl text-xs sm:text-sm shadow-xs transition-all border border-stone-200 cursor-pointer shrink-0" data-category="milktea">
+        🍵 Trà sữa & Matcha
+      </button>
+      <button class="filter-btn px-4 py-2 bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-50 font-semibold rounded-xl text-xs sm:text-sm shadow-xs transition-all border border-stone-200 cursor-pointer shrink-0" data-category="juice">
+        🍉 Sinh tố & Ép tươi
+      </button>
+    </div>
+
+    <!-- Catalog Grid -->
+    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- Dynamically injected by JS -->
+    </div>
+    
+    <!-- No Results Placeholder -->
+    <div id="no-results" class="hidden flex-col items-center justify-center py-16 text-center text-stone-400 space-y-3">
+      <i data-lucide="frown" class="w-12 h-12 text-stone-300"></i>
+      <p class="text-sm font-medium">Không tìm thấy sản phẩm nào phù hợp!</p>
+    </div>
+
+  </main>
+
+  <!-- Customer Feedback Reviews Section -->
+  <section id="reviews-section" class="bg-[#f3eee9] py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-lg mx-auto mb-12 space-y-2">
+        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block">💬 Chia sẻ từ quý khách</span>
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-stone-900">Góc Khách Hàng Đánh Giá</h3>
+        <p class="text-xs sm:text-sm text-stone-500">Đóng góp của bạn là động lực to lớn giúp Bear Cần Giuộc hoàn thiện hơn.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Review submission form -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 sm:p-8 border border-stone-100 shadow-sm space-y-5">
+          <h4 class="font-display font-bold text-lg text-stone-900">Gửi đánh giá của bạn</h4>
+          
+          <form id="review-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Tên của bạn <span class="text-red-500">*</span></label>
+              <input type="text" id="review-name" required placeholder="Nhập họ tên của bạn..." 
+                     class="w-full px-3.5 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 transition-all text-stone-800">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Điểm chất lượng (Sao) <span class="text-red-500">*</span></label>
+              <!-- Interactive stars -->
+              <div id="star-selector" class="flex items-center gap-2 text-stone-300">
+                <button type="button" class="star-btn cursor-pointer transition-colors hover:text-amber-400 bg-transparent border-0 shadow-none p-0" data-rating="1">
+                  <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                </button>
+                <button type="button" class="star-btn cursor-pointer transition-colors hover:text-amber-400 bg-transparent border-0 shadow-none p-0" data-rating="2">
+                  <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                </button>
+                <button type="button" class="star-btn cursor-pointer transition-colors hover:text-amber-400 bg-transparent border-0 shadow-none p-0" data-rating="3">
+                  <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                </button>
+                <button type="button" class="star-btn cursor-pointer transition-colors hover:text-amber-400 bg-transparent border-0 shadow-none p-0" data-rating="4">
+                  <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                </button>
+                <button type="button" class="star-btn cursor-pointer transition-colors hover:text-amber-400 bg-transparent border-0 shadow-none p-0" data-rating="5">
+                  <i data-lucide="star" class="w-6 h-6 fill-current"></i>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-stone-600 uppercase mb-1">Nội dung đánh giá <span class="text-red-500">*</span></label>
+              <textarea id="review-comment" required rows="3" placeholder="Đồ uống ngon hay không? Thái độ phục vụ như thế nào? Chia sẻ nhé..." 
+                        class="w-full px-3.5 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 transition-all text-stone-800"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-stone-900 hover:bg-stone-950 text-white rounded-xl font-bold text-sm transition-all shadow-md">
+              Gửi đánh giá công khai
+            </button>
+          </form>
+        </div>
+
+        <!-- Review list display -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="reviews-list" class="space-y-4">
+            <!-- Dynamically injected reviews -->
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact & Feedback Form Section -->
+  <section id="contact-section" class="bg-stone-900 text-stone-100 py-16 relative overflow-hidden">
+    <!-- Circle graphics decoration -->
+    <div class="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-amber-500/5 blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-24 -top-24 w-96 h-96 rounded-full bg-amber-500/5 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Contact details -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="space-y-2">
+            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">📬 Liên Hệ & Góp Ý</span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white">Chúng Tôi Luôn Lắng Nghe Bạn</h3>
+            <p class="text-xs sm:text-sm text-stone-400 leading-relaxed max-w-md">
+              Nếu bạn có bất cứ khiếu nại, phản hồi chất lượng hay nhu cầu hợp tác làm đại lý, vui lòng điền thông tin bên cạnh để nhận hồi đáp sớm nhất.
+            </p>
+          </div>
+
+          <div class="space-y-4 pt-2">
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-amber-400 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-[10px] text-stone-400 font-bold uppercase tracking-wider">Địa chỉ cơ sở</span>
+                <p class="text-stone-200 text-sm mt-0.5">Thị trấn Cần Giuộc, Long An</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-amber-400 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-[10px] text-stone-400 font-bold uppercase tracking-wider">Đường dây nóng (Hotline)</span>
+                <p class="text-stone-200 text-sm mt-0.5 font-mono">0886863839</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 text-amber-400 flex items-center justify-center flex-shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <span class="block text-[10px] text-stone-400 font-bold uppercase tracking-wider">Email hỗ trợ</span>
+                <p class="text-stone-200 text-sm mt-0.5 font-mono">support@bearcangiuoc.vn</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="lg:col-span-7 bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 space-y-5">
+          <h4 class="font-display font-bold text-lg text-white">Gửi lời nhắn đến quán</h4>
+          
+          <form id="contact-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-bold text-stone-400 uppercase mb-1">Họ tên khách hàng <span class="text-red-500">*</span></label>
+              <input type="text" id="contact-name" required placeholder="Nhập tên của bạn..." 
+                     class="w-full px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-amber-400 transition-all text-stone-100">
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-stone-400 uppercase mb-1">Số điện thoại <span class="text-red-500">*</span></label>
+              <input type="tel" id="contact-phone" required placeholder="Nhập số điện thoại..." 
+                     class="w-full px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-amber-400 transition-all text-stone-100">
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-stone-400 uppercase mb-1">Địa chỉ Email</label>
+              <input type="email" id="contact-email" placeholder="Nhập email nếu có..." 
+                     class="w-full px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-amber-400 transition-all text-stone-100">
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-[10px] font-bold text-stone-400 uppercase mb-1">Nội dung góp ý / liên hệ <span class="text-red-500">*</span></label>
+              <textarea id="contact-message" required rows="4" placeholder="Nhập nội dung góp ý, phản hồi của bạn chi tiết tại đây..." 
+                        class="w-full px-3.5 py-2.5 bg-white/5 border border-white/10 rounded-xl text-sm focus:outline-none focus:border-amber-400 transition-all text-stone-100"></textarea>
+            </div>
+
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-stone-950 rounded-xl font-bold text-sm transition-all shadow-md">
+                Gửi lời nhắn phản hồi
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Area -->
+  <footer class="bg-stone-950 text-stone-300 py-12 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 text-sm">
+      
+      <div class="md:col-span-6 space-y-4">
+        <h4 class="font-extrabold text-stone-50 text-[15px] tracking-tight uppercase flex items-center gap-2">
+          <span>🐻 Bear Cần Giuộc</span>
+          <span class="text-[11px] text-stone-400 font-mono font-medium tracking-normal lowercase flex items-center gap-1">
+            • Hotline: <a href="tel:0886863839" class="hover:text-amber-400 font-bold transition-colors">0886863839</a>
+          </span>
+        </h4>
+        <p class="text-xs text-stone-400 leading-relaxed max-w-sm">
+          Tinh hoa chế tác thủ công thức uống Việt Nam tinh gọn, thanh nhẹ mà đong đầy cảm xúc. Đảm bảo nguồn nguyên liệu tự nhiên tươi xanh tốt cho sức khỏe mỗi ngày.
+        </p>
+        <div class="pt-1">
+          <a href="https://trasuabean.cukcuk.vn/order-online/?b=7f3a0de2-b64f-4801-9ca8-26c3a6d8815d" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-stone-950 rounded-xl text-xs font-bold transition-all shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Đặt hàng trực tuyến qua CukCuk
+          </a>
+        </div>
+        <p class="text-xs text-stone-500">
+          © 2026 Bear Cần Giuộc • Hotline hỗ trợ: <a href="tel:0886863839" class="font-mono text-stone-300 hover:text-amber-400 transition-colors font-bold">0886863839</a>. All rights reserved.
+        </p>
+      </div>
+
+      <div class="md:col-span-3 space-y-3">
+        <h5 class="font-bold text-stone-200">Danh Mục Sản Phẩm</h5>
+        <ul class="space-y-1.5 text-xs text-stone-400">
+          <li><a href="#menu-section" class="hover:text-amber-400 transition-colors">☕ Cà Phê Pha Phin Việt</a></li>
+          <li><a href="#menu-section" class="hover:text-amber-400 transition-colors">🍑 Trà Hoa Quả Tươi Mới</a></li>
+          <li><a href="#menu-section" class="hover:text-amber-400 transition-colors">🍵 Trà Sữa & Matcha Nhật</a></li>
+          <li><a href="#menu-section" class="hover:text-amber-400 transition-colors">🍉 Sinh Tố & Ép Ép Chậm</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3 space-y-3">
+        <h5 class="font-bold text-stone-200">Chính Sách & Hỗ Trợ</h5>
+        <ul class="space-y-1.5 text-xs text-stone-400">
+          <li>Chính sách giao hàng nội thành</li>
+          <li>Cam kết an toàn thực phẩm</li>
+          <li>Liên hệ phản ánh dịch vụ</li>
+          <li>Bảng điều hành Admin cục bộ</li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== DIALOG MODALS SECTION ==================== -->
+
+  <!-- 1. Cart Sidebar Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+    <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs transition-opacity duration-300 pointer-events-auto" onclick="closeCartDrawer()"></div>
+    <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+      <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col min-h-screen">
+        
+        <!-- Drawer Header -->
+        <div class="px-4 py-5 bg-stone-50 border-b border-stone-100 flex items-center justify-between">
+          <h3 class="font-display font-bold text-lg text-stone-900 flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-amber-500"></i>
+            Giỏ Hàng Của Bạn
+          </h3>
+          <button onclick="closeCartDrawer()" class="p-1.5 hover:bg-stone-200 rounded-lg text-stone-400 hover:text-stone-900 transition-colors bg-transparent border-0 cursor-pointer shadow-none">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Drawer Content -->
+        <div class="flex-grow overflow-y-auto px-4 py-4 space-y-4 scrollbar-thin">
+          <div id="cart-items-container" class="space-y-4">
+            <!-- Dynamically injected cart items -->
+          </div>
+          
+          <div id="cart-empty-state" class="hidden flex-col items-center justify-center py-16 text-stone-400 space-y-3">
+            <i data-lucide="shopping-cart" class="w-12 h-12 text-stone-200"></i>
+            <p class="text-sm">Giỏ hàng rỗng. Hãy thêm đồ uống nhé!</p>
+          </div>
+        </div>
+
+        <!-- Checkout Form & Pricing -->
+        <div id="cart-checkout-section" class="border-t border-stone-100 px-4 py-5 bg-stone-50 space-y-4">
+          
+          <!-- Promo Code Input -->
+          <div class="flex gap-2">
+            <input type="text" id="promo-input" placeholder="Nhập mã ưu đãi (BISTRO10)..." 
+                   class="flex-grow px-3 py-2 bg-white border border-stone-200 rounded-xl text-xs uppercase focus:outline-none focus:border-amber-500 text-stone-800">
+            <button onclick="applyPromoCode()" class="px-4 py-2 bg-stone-900 hover:bg-stone-950 text-white rounded-xl text-xs font-bold transition-all cursor-pointer">
+              Áp dụng
+            </button>
+          </div>
+          <p id="promo-feedback" class="text-[11px] hidden"></p>
+
+          <!-- Price Summary Lines -->
+          <div class="space-y-1.5 text-xs text-stone-600">
+            <div class="flex justify-between">
+              <span>Tạm tính (chưa topping):</span>
+              <span id="summary-subtotal" class="font-mono text-stone-900">0đ</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Mã giảm giá:</span>
+              <span id="summary-discount" class="font-mono text-red-500">-0đ</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Phí vận chuyển:</span>
+              <span id="summary-shipping" class="font-mono text-stone-900">15.000đ</span>
+            </div>
+            <div id="free-shipping-bar" class="text-[10px] text-amber-600 bg-amber-50 rounded-lg p-2 flex items-center gap-1 font-semibold">
+              <i data-lucide="info" class="w-3.5 h-3.5 shrink-0"></i>
+              <span id="free-shipping-text">Đặt thêm 150.000đ để được miễn phí giao hàng!</span>
+            </div>
+            <div class="flex justify-between text-sm font-bold text-stone-900 pt-1 border-t border-stone-200/50">
+              <span>Tổng cộng thanh toán:</span>
+              <span id="summary-total" class="font-mono text-lg text-amber-600">0đ</span>
+            </div>
+          </div>
+
+          <!-- Checkout Form Fields -->
+          <form id="checkout-form" class="space-y-3 pt-1">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <input type="text" id="order-name" required placeholder="Tên của bạn *" 
+                       class="w-full px-3 py-2 bg-white border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+              </div>
+              <div>
+                <input type="tel" id="order-phone" required placeholder="SĐT liên hệ *" 
+                       class="w-full px-3 py-2 bg-white border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+              </div>
+            </div>
+            <div>
+              <input type="text" id="order-address" required placeholder="Địa chỉ giao hàng chi tiết *" 
+                     class="w-full px-3 py-2 bg-white border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="order-payment" class="w-full px-2 py-2 bg-white border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+                <option value="cash">Tiền mặt khi nhận</option>
+                <option value="qr">Chuyển khoản QR</option>
+              </select>
+              <input type="text" id="order-note" placeholder="Ghi chú thêm (đá, đường...)" 
+                     class="w-full px-3 py-2 bg-white border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+            </div>
+
+            <button type="submit" class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-sm rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              Xác Nhận Đặt Hàng Ngay
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs" onclick="closeProductModal()"></div>
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 relative z-10 mx-4 max-h-[90vh] overflow-y-auto scrollbar-thin space-y-4">
+      
+      <!-- Close button -->
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 p-1.5 hover:bg-stone-100 rounded-xl text-stone-400 hover:text-stone-900 transition-colors bg-transparent border-0 cursor-pointer shadow-none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Product Meta -->
+      <div class="flex flex-col sm:flex-row gap-5">
+        <img id="detail-image" src="" alt="Sản phẩm" class="w-full sm:w-44 h-44 object-cover rounded-xl shadow-sm">
+        <div class="space-y-2 flex-grow">
+          <div class="flex flex-wrap gap-1.5" id="detail-badges">
+            <!-- Badges like 'New' or 'Promo' added here -->
+          </div>
+          <h3 id="detail-name" class="font-display font-extrabold text-xl text-stone-900 leading-tight">Tên thức uống</h3>
+          <p id="detail-rating" class="text-xs text-amber-500 font-medium flex items-center gap-1">
+            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i> <span>4.8 / 5</span>
+          </p>
+          <p id="detail-desc" class="text-xs text-stone-500 leading-relaxed font-light">Mô tả sản phẩm chi tiết...</p>
+          <div class="pt-1">
+            <span id="detail-price-regular" class="text-lg font-bold text-amber-600 font-mono">0đ</span>
+            <span id="detail-price-old" class="text-xs text-stone-400 line-through font-mono ml-1.5 hidden">0đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-[1px] bg-stone-100"></div>
+
+      <!-- Customization Form -->
+      <div class="space-y-3">
+        
+        <!-- Size Selector -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-bold text-stone-600 uppercase">Lựa chọn kích cỡ:</span>
+          <div class="flex gap-2">
+            <label class="flex-grow cursor-pointer text-center">
+              <input type="radio" name="size" value="M" checked class="sr-only peer">
+              <div class="py-2 bg-stone-50 hover:bg-stone-100 peer-checked:bg-amber-100 peer-checked:text-amber-800 peer-checked:border-amber-400 border border-stone-200 rounded-xl text-xs font-bold text-stone-600 transition-all">
+                Size M (Chuẩn)
+              </div>
+            </label>
+            <label class="flex-grow cursor-pointer text-center">
+              <input type="radio" name="size" value="L" class="sr-only peer">
+              <div class="py-2 bg-stone-50 hover:bg-stone-100 peer-checked:bg-amber-100 peer-checked:text-amber-800 peer-checked:border-amber-400 border border-stone-200 rounded-xl text-xs font-bold text-stone-600 transition-all">
+                Size L (+6.000đ)
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Topping Checkbox Options -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-bold text-stone-600 uppercase">Chọn Toppings ăn kèm (tùy chọn):</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            
+            <label class="cursor-pointer">
+              <input type="checkbox" name="topping" value="boba" class="sr-only peer">
+              <div class="p-2.5 bg-stone-50 hover:bg-stone-100 peer-checked:bg-amber-50 peer-checked:text-amber-800 peer-checked:border-amber-300 border border-stone-200 rounded-xl text-xs font-medium text-stone-600 transition-all flex flex-col items-center">
+                <span class="font-bold">Trân châu trắng</span>
+                <span class="text-[10px] text-stone-400 mt-0.5">+5.000đ</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="checkbox" name="topping" value="aloe" class="sr-only peer">
+              <div class="p-2.5 bg-stone-50 hover:bg-stone-100 peer-checked:bg-amber-50 peer-checked:text-amber-800 peer-checked:border-amber-300 border border-stone-200 rounded-xl text-xs font-medium text-stone-600 transition-all flex flex-col items-center">
+                <span class="font-bold">Thạch nha đam</span>
+                <span class="text-[10px] text-stone-400 mt-0.5">+5.000đ</span>
+              </div>
+            </label>
+
+            <label class="cursor-pointer">
+              <input type="checkbox" name="topping" value="cheese" class="sr-only peer">
+              <div class="p-2.5 bg-stone-50 hover:bg-stone-100 peer-checked:bg-amber-50 peer-checked:text-amber-800 peer-checked:border-amber-300 border border-stone-200 rounded-xl text-xs font-medium text-stone-600 transition-all flex flex-col items-center">
+                <span class="font-bold">Kem Cheese béo</span>
+                <span class="text-[10px] text-stone-400 mt-0.5">+8.000đ</span>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Quantity & Add to Cart -->
+        <div class="flex items-center justify-between pt-2">
+          <div class="flex items-center border border-stone-200 rounded-xl overflow-hidden bg-stone-50">
+            <button onclick="changeModalQty(-1)" class="px-3.5 py-2 hover:bg-stone-100 text-stone-500 font-bold text-sm bg-transparent border-0 cursor-pointer shadow-none">-</button>
+            <span id="modal-qty" class="px-3 py-2 font-bold text-xs font-mono text-stone-900">1</span>
+            <button onclick="changeModalQty(1)" class="px-3.5 py-2 hover:bg-stone-100 text-stone-500 font-bold text-sm bg-transparent border-0 cursor-pointer shadow-none">+</button>
+          </div>
+
+          <button id="btn-modal-add" class="px-6 py-3 bg-amber-500 hover:bg-amber-600 text-stone-950 font-bold text-sm rounded-xl transition-all shadow-md flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            Thêm Vào Giỏ Hàng
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. Admin Login Dialog -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs" onclick="closeAdminLogin()"></div>
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 relative z-10 mx-4 space-y-4">
+      
+      <!-- Close button -->
+      <button onclick="closeAdminLogin()" class="absolute top-4 right-4 p-1.5 hover:bg-stone-100 rounded-xl text-stone-400 hover:text-stone-900 transition-colors bg-transparent border-0 cursor-pointer shadow-none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center space-y-1">
+        <span class="text-2xl">🛡️</span>
+        <h3 class="font-display font-bold text-lg text-stone-900">Đăng Nhập Quản Trị</h3>
+        <p class="text-xs text-stone-400">Chỉ dành cho chủ cửa hàng để điều vận sản phẩm và hóa đơn.</p>
+      </div>
+
+      <form id="admin-login-form" class="space-y-3">
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Tài khoản</label>
+          <input type="text" id="admin-user" required placeholder="Nhập tên đăng nhập..." 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-stone-800">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Mật khẩu</label>
+          <input type="password" id="admin-pass" required placeholder="Nhập mật khẩu..." 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-stone-800">
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-stone-900 hover:bg-stone-950 text-white rounded-xl font-bold text-sm transition-all">
+          Đăng Nhập Quản Trị
+        </button>
+      </form>
+      
+      <p class="text-[10px] text-center text-stone-400 bg-stone-50 rounded-lg py-1.5">
+        Tài khoản mặc định: <span class="font-semibold text-stone-700">admin</span> / <span class="font-semibold text-stone-700">123456</span>
+      </p>
+
+    </div>
+  </div>
+
+  <!-- 4. Admin Panel Workspace View Dashboard -->
+  <div id="admin-workspace-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs" onclick="closeAdminWorkspace()"></div>
+    <div class="bg-white rounded-3xl max-w-5xl w-full p-6 relative z-10 mx-4 max-h-[92vh] overflow-hidden flex flex-col shadow-2xl">
+      
+      <!-- Close button -->
+      <button onclick="closeAdminWorkspace()" class="absolute top-4 right-4 p-1.5 hover:bg-stone-100 rounded-xl text-stone-400 hover:text-stone-900 transition-colors bg-transparent border-0 cursor-pointer shadow-none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Panel Header -->
+      <div class="border-b border-stone-100 pb-4 mb-4 flex items-center justify-between pr-8">
+        <div>
+          <h2 class="font-display font-extrabold text-xl text-stone-900 flex items-center gap-2">
+            🛡️ Bảng Điều Hành Admin - Bear Cần Giuộc
+          </h2>
+          <p class="text-xs text-stone-400">Kiểm soát đơn hàng, tùy chỉnh thức uống trên thực đơn, quản lý lời nhắn khách hàng.</p>
+        </div>
+      </div>
+
+      <!-- Tab Buttons and Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-100 pb-2 mb-4">
+        <div class="flex items-center gap-1.5">
+          <button class="admin-tab-btn px-4 py-2 bg-stone-900 text-white font-bold rounded-xl text-xs shadow-sm transition-all cursor-pointer" data-tab="orders">
+            📦 Đơn Hàng (<span id="admin-orders-count">0</span>)
+          </button>
+          <button class="admin-tab-btn px-4 py-2 bg-stone-50 hover:bg-stone-100 text-stone-600 font-semibold rounded-xl text-xs transition-all cursor-pointer" data-tab="products">
+            🍹 Menu Sản Phẩm (<span id="admin-products-count">0</span>)
+          </button>
+          <button class="admin-tab-btn px-4 py-2 bg-stone-50 hover:bg-stone-100 text-stone-600 font-semibold rounded-xl text-xs transition-all cursor-pointer" data-tab="messages">
+            📬 Tin Nhắn Góp Ý (<span id="admin-messages-count">0</span>)
+          </button>
+        </div>
+        
+        <button id="btn-admin-add-prod" class="hidden px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-stone-950 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          Thêm Thức Uống Mới
+        </button>
+      </div>
+
+      <!-- Tab Contents (Scrollable inside) -->
+      <div class="flex-grow overflow-y-auto scrollbar-thin pr-1" id="admin-tabs-content">
+        
+        <!-- Tab 1: Orders (Default active) -->
+        <div id="admin-tab-orders" class="admin-tab-pane space-y-4">
+          <div class="overflow-x-auto rounded-xl border border-stone-100">
+            <table class="w-full border-collapse text-left text-xs text-stone-500 bg-white">
+              <thead class="bg-stone-50 text-stone-700 uppercase font-bold text-[10px] tracking-wider border-b border-stone-100">
+                <tr>
+                  <th class="px-4 py-3">Mã đơn</th>
+                  <th class="px-4 py-3">Khách hàng / SĐT</th>
+                  <th class="px-4 py-3">Đồ uống đặt</th>
+                  <th class="px-4 py-3">Tổng tiền</th>
+                  <th class="px-4 py-3">Hình thức</th>
+                  <th class="px-4 py-3">Trạng thái</th>
+                  <th class="px-4 py-3 text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-rows" class="divide-y divide-stone-100 text-stone-600">
+                <!-- Dynamically injected orders row -->
+              </tbody>
+            </table>
+          </div>
+          <div id="admin-orders-empty" class="hidden flex-col items-center justify-center py-12 text-stone-400 space-y-2">
+            <i data-lucide="package-open" class="w-10 h-10 text-stone-200"></i>
+            <p>Chưa có đơn hàng nào trực tuyến!</p>
+          </div>
+        </div>
+
+        <!-- Tab 2: Products Management -->
+        <div id="admin-tab-products" class="admin-tab-pane hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="admin-products-list">
+            <!-- Dynamically injected products management cards -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Contact Messages -->
+        <div id="admin-tab-messages" class="admin-tab-pane hidden space-y-4">
+          <div class="space-y-3" id="admin-messages-list">
+            <!-- Injected message logs -->
+          </div>
+          <div id="admin-messages-empty" class="hidden flex-col items-center justify-center py-12 text-stone-400 space-y-2">
+            <i data-lucide="mail-open" class="w-10 h-10 text-stone-200"></i>
+            <p>Không có hòm thư hay phản hồi góp ý nào!</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5. Add / Edit Product Custom Dialog -->
+  <div id="product-form-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs" onclick="closeProductFormModal()"></div>
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 relative z-10 mx-4 max-h-[85vh] overflow-y-auto scrollbar-thin space-y-4">
+      
+      <!-- Close button -->
+      <button onclick="closeProductFormModal()" class="absolute top-4 right-4 p-1.5 hover:bg-stone-100 rounded-xl text-stone-400 hover:text-stone-900 transition-colors bg-transparent border-0 cursor-pointer shadow-none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <h3 id="product-form-title" class="font-display font-bold text-lg text-stone-900">Thêm Món Mới</h3>
+      
+      <form id="product-admin-form" class="space-y-3">
+        <input type="hidden" id="edit-prod-id">
+        
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Tên thức uống *</label>
+          <input type="text" id="prod-name" required placeholder="Cà Phê Muối Bear, Trà Đào..." 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Phân loại *</label>
+            <select id="prod-category" class="w-full px-2 py-2 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+              <option value="coffee">Cà phê</option>
+              <option value="tea">Trà hoa quả</option>
+              <option value="milktea">Trà sữa & Matcha</option>
+              <option value="juice">Ép tươi & Sinh tố</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Đơn giá (VNĐ) *</label>
+            <input type="number" id="prod-price" required placeholder="39000" 
+                   class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex items-center gap-2 pt-5">
+            <input type="checkbox" id="prod-is-promo" class="w-4 h-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500">
+            <label for="prod-is-promo" class="text-xs font-bold text-stone-600 uppercase">Khuyến mãi?</label>
+          </div>
+
+          <div>
+            <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Giá khuyến mãi (VNĐ)</label>
+            <input type="number" id="prod-promo-price" placeholder="32000" 
+                   class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex items-center gap-2">
+            <input type="checkbox" id="prod-is-new" class="w-4 h-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500">
+            <label for="prod-is-new" class="text-xs font-bold text-stone-600 uppercase">Món mới?</label>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="checkbox" id="prod-is-featured" class="w-4 h-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500">
+            <label for="prod-is-featured" class="text-xs font-bold text-stone-600 uppercase">Bán chạy nhất?</label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Đường dẫn ảnh sản phẩm (URL)</label>
+          <input type="text" id="prod-image" placeholder="https://images.unsplash.com/..." 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800 font-mono">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Mô tả sản phẩm *</label>
+          <textarea id="prod-desc" required rows="2.5" placeholder="Hạt cà phê Robusta hảo hạng..." 
+                    class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800"></textarea>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input type="checkbox" id="prod-available" checked class="w-4 h-4 rounded border-stone-300 text-amber-600 focus:ring-amber-500">
+          <label for="prod-available" class="text-xs font-bold text-stone-600 uppercase">Còn hàng phục vụ?</label>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-stone-900 hover:bg-stone-950 text-white rounded-xl font-bold text-sm transition-all shadow-md">
+          Xác Nhận & Lưu Lại
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+
+  <!-- ==================== CUSTOMER AUTH & PROFILE MODALS ==================== -->
+
+  <!-- Customer Auth Modal (Login / Register Tabs) -->
+  <div id="customer-auth-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs" onclick="closeCustomerAuthModal()"></div>
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 relative z-10 mx-4 space-y-4">
+      
+      <!-- Close button -->
+      <button onclick="closeCustomerAuthModal()" class="absolute top-4 right-4 p-1.5 hover:bg-stone-100 rounded-xl text-stone-400 hover:text-stone-900 transition-colors bg-transparent border-0 cursor-pointer shadow-none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Tabs header -->
+      <div class="flex border-b border-stone-100">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-3 text-sm font-bold border-b-2 border-amber-500 text-stone-900 cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0">
+          Đăng Nhập
+        </button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-stone-400 hover:text-stone-600 cursor-pointer bg-transparent border-t-0 border-l-0 border-r-0">
+          Đăng Ký
+        </button>
+      </div>
+
+      <!-- Login Form View -->
+      <form id="customer-login-form" class="space-y-3" onsubmit="loginCustomer(event)">
+        <div class="text-center space-y-1 py-1">
+          <span class="text-2xl">☕</span>
+          <h4 class="font-display font-bold text-base text-stone-800">Thành Viên Bear Cần Giuộc</h4>
+          <p class="text-[11px] text-stone-400">Đăng nhập để tự động điền địa chỉ giao hàng và lưu lịch sử mua sắm.</p>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Số điện thoại *</label>
+          <input type="tel" id="login-phone" required placeholder="Nhập số điện thoại..." 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-stone-800">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Mật khẩu *</label>
+          <input type="password" id="login-password" required placeholder="Nhập mật khẩu..." 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-stone-800">
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-stone-900 hover:bg-stone-950 text-white rounded-xl font-bold text-sm transition-all shadow-sm cursor-pointer">
+          Đăng Nhập
+        </button>
+        
+        <p class="text-[11px] text-center text-stone-400">
+          Chưa có tài khoản? <a href="#" onclick="switchAuthTab('register'); return false;" class="text-amber-600 font-bold hover:underline">Đăng ký ngay</a>
+        </p>
+      </form>
+
+      <!-- Register Form View -->
+      <form id="customer-register-form" class="space-y-3 hidden" onsubmit="registerCustomer(event)">
+        <div class="text-center space-y-1 py-1">
+          <span class="text-2xl">🌱</span>
+          <h4 class="font-display font-bold text-base text-stone-800">Đăng Ký Thành Viên Mới</h4>
+          <p class="text-[11px] text-stone-400">Gia nhập gia đình Bear Cần Giuộc nhận ngàn ưu đãi hấp dẫn!</p>
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Họ và tên *</label>
+          <input type="text" id="reg-name" required placeholder="Ví dụ: Nguyễn Văn A" 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-stone-800">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Số điện thoại *</label>
+          <input type="tel" id="reg-phone" required placeholder="Ví dụ: 0987654321" 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-stone-800">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Địa chỉ giao hàng mặc định *</label>
+          <input type="text" id="reg-address" required placeholder="Nhập địa chỉ nhận đồ uống..." 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-stone-800">
+        </div>
+
+        <div>
+          <label class="block text-[10px] font-bold text-stone-600 uppercase mb-1">Mật khẩu *</label>
+          <input type="password" id="reg-password" required placeholder="Tạo mật khẩu đăng nhập..." 
+                 class="w-full px-3 py-2 border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-amber-500 text-stone-800">
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-stone-950 rounded-xl font-bold text-sm transition-all shadow-sm cursor-pointer">
+          Đăng Ký Tài Khoản
+        </button>
+
+        <p class="text-[11px] text-center text-stone-400">
+          Đã có tài khoản? <a href="#" onclick="switchAuthTab('login'); return false;" class="text-amber-600 font-bold hover:underline">Đăng nhập ngay</a>
+        </p>
+      </form>
+
+      <!-- Social Logins -->
+      <div class="pt-3 border-t border-stone-100 space-y-2">
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-stone-100"></div>
+          <span class="flex-shrink mx-3 text-[10px] text-stone-400 font-bold uppercase tracking-wider">Hoặc đăng nhập nhanh</span>
+          <div class="flex-grow border-t border-stone-100"></div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-2">
+          <!-- Google Login -->
+          <button onclick="loginWithGoogle()" class="flex items-center justify-center gap-1.5 py-2 px-3 bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer focus:outline-none">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+              <path fill="#EA4335" d="M12 5.04c1.66 0 3.12.57 4.28 1.69l3.14-3.14C17.51 1.84 14.93 1 12 1 7.37 1 3.4 3.66 1.39 7.55l3.64 2.82c.86-2.58 3.27-4.33 6.97-4.33z"/>
+              <path fill="#4285F4" d="M23.49 12.27c0-.81-.07-1.59-.2-2.34H12v4.44h6.46c-.28 1.48-1.12 2.74-2.38 3.58l3.65 2.83c2.14-1.98 3.38-4.89 3.38-8.51z"/>
+              <path fill="#FBBC05" d="M5.03 10.37c-.22-.66-.35-1.37-.35-2.1c0-.73.13-1.44.35-2.1L1.39 3.32C.5 5.1 0 7.09 0 9.17s.5 4.07 1.39 5.85l3.64-5.65z"/>
+              <path fill="#34A853" d="M12 23c3.24 0 5.97-1.07 7.96-2.91l-3.65-2.83c-1.01.67-2.3 1.07-3.96 1.07-3.7 0-6.11-1.75-6.97-4.33l-3.64 2.82C3.4 20.34 7.37 23 12 23z"/>
+            </svg>
+            Google
+          </button>
+          
+          <!-- Facebook Login -->
+          <button onclick="loginWithFacebook()" class="flex items-center justify-center gap-1.5 py-2 px-3 bg-[#1877F2] hover:bg-[#166FE5] text-white rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer focus:outline-none border-0">
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            Facebook
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Customer Profile & Order History Modal -->
+  <div id="customer-profile-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+    <div class="absolute inset-0 bg-stone-900/40 backdrop-blur-xs" onclick="closeCustomerProfileModal()"></div>
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 relative z-10 mx-4 max-h-[85vh] overflow-hidden flex flex-col shadow-2xl">
+      
+      <!-- Close button -->
+      <button onclick="closeCustomerProfileModal()" class="absolute top-4 right-4 p-1.5 hover:bg-stone-100 rounded-xl text-stone-400 hover:text-stone-900 transition-colors bg-transparent border-0 cursor-pointer shadow-none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="flex items-center gap-3 pb-4 border-b border-stone-100">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold">
+          🐻
+        </div>
+        <div>
+          <h3 id="profile-display-name" class="font-display font-bold text-base text-stone-900">Tài Khoản Thành Viên</h3>
+          <p id="profile-display-phone" class="text-xs text-stone-400 font-medium font-mono">SĐT: --</p>
+        </div>
+      </div>
+
+      <!-- Main profile container split into Edit Info and Order History -->
+      <div class="flex-grow overflow-y-auto py-4 space-y-6 scrollbar-thin">
+        
+        <!-- Section 1: Personal Information Form -->
+        <div class="bg-stone-50 rounded-2xl p-4 border border-stone-100 space-y-4">
+          <h4 class="text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            Thông tin giao hàng mặc định
+          </h4>
+          
+          <form id="profile-edit-form" class="grid grid-cols-1 md:grid-cols-2 gap-3" onsubmit="saveUserProfile(event)">
+            <div class="md:col-span-2">
+              <label class="block text-[10px] font-bold text-stone-500 uppercase mb-1">Họ và tên</label>
+              <input type="text" id="profile-name" required class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+            </div>
+            
+            <div>
+              <label class="block text-[10px] font-bold text-stone-500 uppercase mb-1">Số điện thoại</label>
+              <input type="tel" id="profile-phone" readonly class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs bg-stone-100 text-stone-400 cursor-not-allowed focus:outline-none">
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-stone-500 uppercase mb-1">Mật khẩu mới (bỏ trống nếu giữ nguyên)</label>
+              <input type="password" id="profile-new-password" placeholder="Nhập mật khẩu mới..." class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-[10px] font-bold text-stone-500 uppercase mb-1">Địa chỉ giao hàng mặc định</label>
+              <input type="text" id="profile-address" required class="w-full px-3 py-2 border border-stone-200 rounded-xl text-xs focus:outline-none focus:border-amber-500 text-stone-800">
+            </div>
+
+            <div class="md:col-span-2 pt-2 flex justify-end gap-2">
+              <button type="submit" class="px-4 py-2 bg-stone-900 hover:bg-stone-950 text-white rounded-xl text-xs font-bold cursor-pointer transition-all">
+                Cập Nhật Thông Tin
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Section 2: Order History -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
+            <i data-lucide="receipt" class="w-4 h-4"></i>
+            Lịch sử đơn hàng của bạn
+          </h4>
+
+          <div id="user-orders-container" class="space-y-3">
+            <!-- Order history rows loaded dynamically -->
+            <div class="text-center py-6 text-stone-400 text-xs">Bạn chưa đặt đơn hàng nào bằng tài khoản này.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Profile Modal Footer with Logout button -->
+      <div class="pt-4 border-t border-stone-100 flex justify-between items-center bg-white">
+        <button onclick="logoutCustomer()" class="px-4 py-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-xl text-xs font-bold cursor-pointer transition-all flex items-center gap-1.5">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          Đăng xuất
+        </button>
+        <button onclick="closeCustomerProfileModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-bold cursor-pointer transition-all">
+          Đóng
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ==================== FLOATING CHATBOT AI ASSISTANT ==================== -->
+  
+  <!-- Chatbot Floating Launcher Toggle Bubble -->
+  <button id="btn-chatbot-launch" class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-2xl bg-amber-500 hover:bg-amber-600 text-stone-950 flex items-center justify-center shadow-lg transition-transform hover:scale-105 group border border-amber-600/10">
+    <i data-lucide="message-square" class="w-6 h-6 group-hover:hidden"></i>
+    <i data-lucide="sparkles" class="w-6 h-6 hidden group-hover:block"></i>
+    <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-red-500"></span>
+    </span>
+  </button>
+
+  <!-- Chatbot Interface Window -->
+  <div id="chatbot-window" class="fixed bottom-24 right-6 z-40 w-[92vw] sm:w-[400px] h-[500px] bg-white rounded-2xl border border-stone-100 shadow-2xl flex flex-col overflow-hidden hidden transition-all duration-300">
+    
+    <!-- Chatbot Header -->
+    <div class="px-4 py-4 bg-stone-900 text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-amber-500 flex items-center justify-center font-bold text-stone-950 text-xs">
+          🤖
+        </div>
+        <div>
+          <h4 class="text-xs sm:text-sm font-bold text-white flex items-center gap-1">
+            Trợ lý Trực Tuyến AI
+            <span class="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          </h4>
+          <span class="text-[9px] text-stone-400 block font-medium">Bear Cần Giuộc Assistant</span>
+        </div>
+      </div>
+      
+      <!-- Close chatbot button -->
+      <button onclick="closeChatbot()" class="p-1 hover:bg-white/10 rounded-lg text-stone-400 hover:text-white transition-colors bg-transparent border-0 cursor-pointer shadow-none">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Conversations Bubble Area -->
+    <div id="chatbot-messages" class="flex-grow overflow-y-auto px-4 py-4 space-y-4 scrollbar-thin bg-[#faf9f7]">
+      <!-- Greeting automatically loaded -->
+    </div>
+
+    <!-- Quick Prompts suggestions row -->
+    <div class="px-4 py-2 bg-stone-50 border-t border-stone-100 flex items-center gap-1.5 overflow-x-auto scrollbar-none whitespace-nowrap">
+      <button onclick="sendQuickPrompt('Món bán chạy nhất là gì?')" class="px-2.5 py-1 bg-white hover:bg-stone-100 border border-stone-200 text-stone-600 rounded-lg text-[10px] font-semibold cursor-pointer shrink-0">🔥 Best Seller</button>
+      <button onclick="sendQuickPrompt('Quán sử dụng nguyên liệu gì?')" class="px-2.5 py-1 bg-white hover:bg-stone-100 border border-stone-200 text-stone-600 rounded-lg text-[10px] font-semibold cursor-pointer shrink-0">🌿 Nguyên liệu sạch</button>
+      <button onclick="sendQuickPrompt('Hôm nay có khuyến mãi gì không?')" class="px-2.5 py-1 bg-white hover:bg-stone-100 border border-stone-200 text-stone-600 rounded-lg text-[10px] font-semibold cursor-pointer shrink-0">🎁 Ưu đãi hôm nay</button>
+      <button onclick="sendQuickPrompt('Tư vấn cho mình các món trà thanh mát!')')" class="px-2.5 py-1 bg-white hover:bg-stone-100 border border-stone-200 text-stone-600 rounded-lg text-[10px] font-semibold cursor-pointer shrink-0">🍹 Trà giải nhiệt</button>
+    </div>
+
+    <!-- Input text send field -->
+    <form id="chatbot-input-form" class="p-3 border-t border-stone-100 bg-white flex items-center gap-2">
+      <input type="text" id="chatbot-input" required placeholder="Hỏi AI về thức uống, chất lượng, khuyến mãi..." 
+             class="flex-grow px-3 py-2 border border-stone-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-amber-500 text-stone-800">
+      <button type="submit" class="p-2.5 bg-stone-900 hover:bg-stone-950 text-white rounded-xl transition-all cursor-pointer flex items-center justify-center">
+        <i data-lucide="send" class="w-4 h-4"></i>
+      </button>
+    </form>
+
+  </div>
+
+
+  <!-- ==================== SCRIPTS LOAD IN ORDER ==================== -->
+  
+  <!-- Lucide Icons Library -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Initialize beautiful lucide-icons -->
+  <script>
+    // Create icons immediately after loading
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+  </script>
+  
+  <!-- Firebase Compat App and Auth SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  
+  <!-- Core script containing app logic -->
+  <script src="script.js"></script>
+</body>
+</html>

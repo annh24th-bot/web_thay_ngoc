@@ -1,0 +1,6 @@
+{
+  "name": "Bear Cần Giuộc",
+  "description": "Trang web đặt hàng trực tuyến tích hợp Trợ lý ảo AI thông minh và bảng điều khiển trực quan cho Bear Cần Giuộc.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
